@@ -5,10 +5,12 @@
   "scripts": {
     "globe:data": "node scripts/generate-globe-data.mjs",
     "stubs": "node tools/build-stubs.mjs",
-    "serve": "python3 -m http.server 8765 --bind 127.0.0.1"
+    "serve": "python3 -m http.server 8765 --bind 127.0.0.1",
+    "build:protected": "bash scripts/build-protected.sh"
   },
   "devDependencies": {
     "d3-geo": "^3.1.2",
+    "staticrypt": "^3.5.4",
     "topojson-client": "^3.1.0",
     "world-atlas": "^2.0.2"
   }

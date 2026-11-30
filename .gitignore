@@ -9,3 +9,7 @@ Thumbs.db
 
 # local tooling output
 *.log
+
+# protected build output
+dist/
+.build-src/
