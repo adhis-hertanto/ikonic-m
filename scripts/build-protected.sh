@@ -26,7 +26,7 @@ find .build-src -name '*.html' -exec sed -i 's#<head>#<head><meta name="robots" 
 # Encrypt every HTML page (same salt + password, so "Remember me" covers all pages)
 # (run from inside .build-src so output paths are not prefixed with the folder name)
 ( cd .build-src && npx staticrypt -r . -d ../dist -c ../.staticrypt.json --short \
-  --remember 30 \
+  --remember 30 -t ../scripts/password_template.html \
   --template-title "Private preview" \
   --template-instructions "This prototype is private. Enter the password you were given." \
   --template-button "ENTER" \
