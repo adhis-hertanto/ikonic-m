@@ -148,7 +148,7 @@
   --x-nav-logo-w: calc(136 * var(--u));
   --x-nav-logo-h: calc(38 * var(--u));
   --x-nav-divider-h: calc(20 * var(--u));              /* 331:150 */
-  --x-nav-tagline-w: calc(72 * var(--u));
+  --x-nav-tagline-w: calc(116 * var(--u));
   --x-button-h-l: calc(56 * var(--u));
   --x-button-h-m: calc(48 * var(--u));
   --x-icon: calc(24 * var(--u));

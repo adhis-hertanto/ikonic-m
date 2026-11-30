@@ -92,10 +92,15 @@
 }
 .nav__tagline {
   width: var(--x-nav-tagline-w);
-  font-size: var(--x-text-nav-tagline-size);
-  line-height: var(--x-text-nav-tagline-lh);
+  /* Smaller than the shared 13/16 tagline token so "Retail Transformation by Keppel" sits on two lines */
+  font-size: calc(11 * var(--u));
+  line-height: calc(14 * var(--u));
   font-weight: var(--font-weight-medium);
   color: var(--brand-deep-plum);
+}
+/* Below 1200px the wider tagline would crowd the menu; it wraps to three lines there instead */
+@media (max-width: 1199px) {
+  .nav__tagline { width: calc(72 * var(--u)); }
 }
 .nav__main {
   display: flex;
