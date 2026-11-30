@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -35,5 +36,23 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      # GitHub's artifact listing can lag a few seconds behind the upload, which makes
+      # deploy-pages fail with "No artifacts named github-pages were found". Wait for it.
+      - name: Wait for the artifact to be visible
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 18); do
+            n=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" \
+              --jq '[.artifacts[] | select(.name == "github-pages")] | length')
+            if [ "$n" = "1" ]; then
+              echo "Artifact visible after $((i * 5 - 5))s"
+              sleep 5
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Artifact still not visible after 90s" >&2
+          exit 1
       - id: deployment
         uses: actions/deploy-pages@v4
